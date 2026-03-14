@@ -1,0 +1,46 @@
+<resources>
+
+    <!-- APP -->
+    <string name="app_name">eventossYA</string>
+    <string name="default_web_client_id">935352519321-htatiu3c32nuf5rl4ni0il1aq0cr46ap.apps.googleusercontent.com</string>
+
+    <!-- LOGIN -->
+    <string name="login_title">eventossYA</string>
+    <string name="login_subtitle">Inicia sesión para continuar</string>
+    <string name="login_email_label">Correo electrónico</string>
+    <string name="login_password_label">Contraseña</string>
+    <string name="login_forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="login_button">Iniciar sesión</string>
+    <string name="login_or_continue">o continúa con</string>
+    <string name="login_google_button">Continuar con Google</string>
+    <string name="login_no_account">¿No tienes cuenta?</string>
+    <string name="login_register_link">Regístrate</string>
+
+    <!-- ERRORES LOGIN -->
+    <string name="login_error_email_empty">El correo no puede estar vacío</string>
+    <string name="login_error_email_invalid">Formato de correo inválido</string>
+    <string name="login_error_password_empty">La contraseña no puede estar vacía</string>
+    <string name="error_google_signin">Error al iniciar con Google</string>
+
+    <!-- NAVEGACIÓN -->
+    <string name="nav_events">Eventos</string>
+    <string name="nav_tickets">Tickets</string>
+    <string name="nav_scanner">Escáner</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="admin_create_event">Nuevo Evento</string>
+    <string name="admin_search_placeholder">Buscar...</string>
+
+    <!-- PERFIL -->
+    <string name="profile_title">Perfil</string>
+    <string name="profile_role_label">Rol: %1$s</string>
+    <string name="profile_theme_settings">Configuración de tema</string>
+    <string name="profile_dynamic_color">Color dinámico</string>
+    <string name="profile_high_contrast">Alto contraste</string>
+    <string name="profile_logout">Cerrar sesión</string>
+
+    <!-- ADMIN -->
+    <string name="admin_home_title">Panel de Administrador</string>
+    <string name="admin_home_loading">Cargando eventos...</string>
+    <string name="admin_home_empty">No hay eventos disponibles</string>
+
+</resources>

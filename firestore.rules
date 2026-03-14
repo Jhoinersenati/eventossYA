@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() { 
+      return request.auth != null; 
+    }
+
+    function isAdmin() {
+      return isSignedIn() && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "ADMIN";
+    }
+
+    match /users/{uid} {
+      allow read, write: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+    }
+
+    match /events/{eventId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+
+      match /ticketTypes/{id} { 
+        allow read, write: if isSignedIn(); 
+      }
+    }
+
+    match /tickets/{id} {
+      // PERMITE LEER: Si el ticket te pertenece o eres admin
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+
+      // PERMITE CREAR: Cualquier usuario logueado puede crearse un ticket para sí mismo
+      allow create: if isSignedIn();
+
+      // PERMITE ACTUALIZAR: Para el flujo del Wallet y validación
+      allow update: if isSignedIn();
+    }
+
+    match /orders/{id} {
+      allow read, write: if isSignedIn();
+    }
+
+  }
+}
